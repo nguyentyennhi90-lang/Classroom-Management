@@ -1,6 +1,6 @@
 import React from "react";
 
-export const SearchSection = () => {
+export const SearchSection = ({ searchTerm, setSearchTerm }) => {
   return (
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
         <div className="relative flex-1 w-full">
@@ -24,8 +24,10 @@ export const SearchSection = () => {
             placeholder="Tìm kiếm theo tên hoặc địa chỉ..."
             className="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-[#111] border border-gray-200 dark:border-[#222] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-black dark:focus:ring-white transition-all text-gray-900 dark:text-white placeholder-gray-400 shadow-sm"
             type="text"
-           // value=""
+           value={searchTerm}
+           onChange={(e) => setSearchTerm(e.target.value)}
           />
+
         </div>
       </div>
   );

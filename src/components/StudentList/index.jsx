@@ -1,9 +1,11 @@
 import React from "react";
 
-export const StudentList = ({ classList, fillForm , handleDeleteClass }) => {
+export const StudentList = ({ classList, fillForm , handleDeleteClass, filteredClassList }) => {
   return (
+    // sử dụng danh sách đã lọc để render ra giao diện
     <div className="lg:col-span-8 bg-white dark:bg-[#111] rounded-2xl border border-gray-100 dark:border-[#222] shadow-sm overflow-hidden transition-colors">
-      {classList.length === 0 ? (
+      {filteredClassList.length === 0 ? (
+
         <div className="py-20 flex flex-col items-center justify-center text-center px-4 border border-dashed border-gray-200 dark:border-[#333] rounded-2xl m-2">
           <div className="w-16 h-16 bg-gray-50 dark:bg-[#1a1a1a] rounded-2xl flex items-center justify-center mb-4">
             <svg
@@ -32,7 +34,7 @@ export const StudentList = ({ classList, fillForm , handleDeleteClass }) => {
         </div>
       ) : (
         <div className="divide-y divide-gray-100 dark:divide-[#222]">
-          {classList.map((student) => (
+          {filteredClassList.map((student) => (
             <div
               key={student.id}
               className="group flex flex-col sm:flex-row sm:items-center justify-between p-5 hover:bg-gray-50 dark:hover:bg-[#161616] transition-colors"
@@ -102,6 +104,7 @@ export const StudentList = ({ classList, fillForm , handleDeleteClass }) => {
             <div className="mt-4 sm:mt-0 flex items-center gap-2 sm:opacity-0 group-hover:opacity-100 transition-opacity pl-16 sm:pl-0">
               <button
                 onClick={() => fillForm(student)}
+
                 className="px-3 py-1.5 text-xs font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-[#333] rounded-lg hover:bg-gray-50 dark:hover:bg-[#222] transition-colors flex items-center gap-1.5"
               >
                 <svg
